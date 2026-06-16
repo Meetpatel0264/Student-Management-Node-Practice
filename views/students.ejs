@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students List</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <div class="student-container">
+
+        <div class="header">
+            <h1 class="center">Students List</h1>
+
+            <div class="center">
+                <a href="/add-student" class="add-btn">
+                    + Add Student
+                </a>
+            </div>
+        </div>
+
+        <div class="cards">
+
+            <% if(students.length> 0){ %>
+
+                <% students.forEach(student=> { %>
+
+                    <div class="student-card">
+
+                        <div class="card-top">
+
+                            <% if(student.image){ %>
+
+                                <img src="/uploads/images/<%= student.image %>" alt="Profile" class="profile-img">
+
+                                <% } else { %>
+
+                                    <div class="avatar">
+                                        <%= student.name.charAt(0).toUpperCase() %>
+                                    </div>
+
+                                    <% } %>
+
+                                        <div class="user-details">
+                                            <h3>
+                                                <%= student.name %>
+                                            </h3>
+                                            <span>Student Profile</span>
+                                        </div>
+
+                        </div>
+
+                        <div class="card-body">
+
+                            <div class="info">
+                                <span>Email</span>
+                                <p>
+                                    <%= student.email %>
+                                </p>
+                            </div>
+
+                            <div class="info">
+                                <span>Course</span>
+                                <p>
+                                    <%= student.course %>
+                                </p>
+                            </div>
+
+                            <div class="info">
+                                <span>Phone</span>
+                                <p>
+                                    <%= student.phone %>
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="actions mt-30">
+
+                            <a href="/edit/<%= student._id %>" class="edit-btn m-3">
+                                Edit
+                            </a>
+
+                            <a href="/delete/<%= student._id %>" class="delete-btn m-3"
+                                onclick="return confirmDelete()">
+                                Delete
+                            </a>
+
+                            <a href="/view/<%= student._id %>" class="view-btn">
+                                View
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <% }) %>
+
+                        <% } else { %>
+
+                            <div class="no-data">
+                                <h2>No Student Data Found</h2>
+                            </div>
+
+                            <% } %>
+
+        </div>
+
+    </div>
+
+    <script>
+        function confirmDelete() {
+            return confirm(
+                "Are you sure you want to delete this student?"
+            );
+        }
+    </script>
+
+</body>
+
+</html>

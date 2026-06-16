@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Edit Student</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <div class="form-container">
+        <form action="/update/<%= student._id %>" method="POST" enctype="multipart/form-data"
+            onsubmit="return confirmUpdate()">
+
+            <h2>Edit Student</h2>
+
+            <input type="text" name="name" value="<%= student.name %>" required>
+
+            <input type="email" name="email" value="<%= student.email %>" required> <input type="text" name="course"
+                value="<%= student.course %>" required>
+
+            <input type="text" name="phone" value="<%= student.phone %>" required>
+
+            <% if(student.image){ %>
+
+                <div style="text-align:center;margin:20px 0;">
+
+                    <h4>Current Image</h4>
+                    <img src="/uploads/images/<%= student.image %>" width="120" height="120"
+                        style=" border-radius:50%; object-fit:cover; border:2px solid #ddd; ">
+
+                </div>
+
+            <% } %>
+                    <input type="file" name="image" accept="image/*">
+
+                    <button type="submit">
+                        Update Student
+                    </button>
+
+                    <a href="/students" class="back-btn"> Back </a>
+        </form>
+    </div>
+    <script>
+        function confirmUpdate() {
+            return confirm("Are you sure you want to update this student?");
+        } 
+    </script>
+
+</body>
+
+</html>
